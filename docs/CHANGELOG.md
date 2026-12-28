@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-28 — v0.1.90
+
+### Changed
+
+- **Service bookings** — clients can book up to 52 sessions in one checkout, and the calendar shows open times up to two years ahead
+- Paid multi-session checkouts confirm every booking on the order (Stripe metadata no longer carries the full booking id list)
+
+------------------------------------------------------------------------
+
 ## 2026-08-30 — v0.1.89
 
 ### Fixed

@@ -369,7 +369,17 @@ export async function confirmPaidServiceBookingFromStripeSession(
   }
 
   const orderId = session.metadata?.orderId;
-  const bookingIds = parseBookingIdsFromStripeSession(session);
+  let bookingIds = parseBookingIdsFromStripeSession(session);
+  if (orderId) {
+    const orderBookings = await prisma.booking.findMany({
+      where: { orderId },
+      orderBy: { scheduledStartAt: "asc" },
+      select: { id: true },
+    });
+    if (orderBookings.length > 0) {
+      bookingIds = orderBookings.map((booking) => booking.id);
+    }
+  }
   if (bookingIds.length === 0) {
     return { confirmed: false };
   }

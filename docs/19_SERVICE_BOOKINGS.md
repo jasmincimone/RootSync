@@ -3,7 +3,7 @@ title: Service Bookings
 version: 1.0
 status: Active
 owner: Jasmin Smith
-last_updated: 2026-06-29
+last_updated: 2026-12-28
 related:
   - adr/ADR-005-service-bookings.md
   - adr/ADR-009-guest-service-bookings.md
@@ -23,7 +23,7 @@ Operational guide for the RootSync **service booking** capability — scheduling
 
 1. Browse marketplace → service listing detail
 2. Select **variant** (if multiple) → **Book now**
-3. Sign in **or continue as a guest** → **calendar picker** → choose day + time
+3. Sign in **or continue as a guest** → choose session count (1–52) → **calendar picker** → choose day + time up to two years ahead
 4. Intake questions (guests also give email + name) → **Continue to payment** (Stripe Checkout)
 5. Confirmation page + email + Google Calendar invite with Meet link
 6. **My bookings** (`/account/bookings`) — Meet link, cancel, reference IDs

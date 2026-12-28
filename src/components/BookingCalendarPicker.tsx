@@ -143,7 +143,7 @@ export function BookingCalendarPicker({
   if (slots.length === 0) {
     return (
       <p className={cn("text-sm text-fix-text-muted", CALENDAR_INSET)}>
-        No open slots in the next few weeks.
+        No open slots in the next two years.
       </p>
     );
   }

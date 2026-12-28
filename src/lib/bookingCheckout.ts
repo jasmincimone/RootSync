@@ -224,7 +224,6 @@ export async function createServiceBookingCheckout(
     metadata: {
       orderId: checkout.order.id,
       bookingId: primaryBookingId,
-      bookingIds: JSON.stringify(checkout.bookingIds),
       bookingCount: String(checkout.bookingIds.length),
       listingId: listing.id,
       vendorProfileId: listing.vendorProfileId,

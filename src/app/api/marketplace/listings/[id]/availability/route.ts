@@ -4,6 +4,7 @@ import { loadBookableServiceListing } from "@/lib/bookingAccess";
 import { getServiceDurationMinutes, generateAvailableSlots } from "@/lib/bookingSlots";
 import { prisma } from "@/lib/prisma";
 import { BOOKING_STATUS } from "@/lib/roles";
+import { SERVICE_BOOKING_HORIZON_DAYS } from "@/lib/serviceBookingQuantity";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -19,8 +20,13 @@ export async function GET(request: NextRequest, context: RouteContext) {
       return NextResponse.json({ error: "Service listing not found or not bookable." }, { status: 404 });
     }
 
-    const days = Number.parseInt(request.nextUrl.searchParams.get("days") || "14", 10);
-    const safeDays = Number.isFinite(days) ? Math.min(Math.max(days, 1), 60) : 14;
+    const days = Number.parseInt(
+      request.nextUrl.searchParams.get("days") || String(SERVICE_BOOKING_HORIZON_DAYS),
+      10,
+    );
+    const safeDays = Number.isFinite(days)
+      ? Math.min(Math.max(days, 1), SERVICE_BOOKING_HORIZON_DAYS)
+      : SERVICE_BOOKING_HORIZON_DAYS;
 
     const from = new Date();
     const to = new Date();

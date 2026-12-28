@@ -14,6 +14,7 @@ import { formatPrice } from "@/lib/format";
 import {
   clampServiceBookingQuantity,
   MAX_SERVICE_BOOKING_QUANTITY,
+  SERVICE_BOOKING_HORIZON_DAYS,
 } from "@/lib/serviceBookingQuantity";
 
 type IntakeQuestion = {
@@ -78,7 +79,9 @@ export function ServiceBookingWizard({
     setLoadingSlots(true);
     setError(null);
     try {
-      const query = variantId ? `?days=21&variant=${encodeURIComponent(variantId)}` : "?days=21";
+      const query = variantId
+        ? `?days=${SERVICE_BOOKING_HORIZON_DAYS}&variant=${encodeURIComponent(variantId)}`
+        : `?days=${SERVICE_BOOKING_HORIZON_DAYS}`;
       const res = await fetch(`/api/marketplace/listings/${listingId}/availability${query}`);
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -201,7 +204,8 @@ export function ServiceBookingWizard({
       <div>
         <h2 className="text-lg font-semibold text-fix-heading">1. How many sessions?</h2>
         <p className="mt-1 text-sm text-fix-text-muted">
-          {durationMinutes}-minute session · {formatPrice(priceCents)} each
+          {durationMinutes}-minute session · {formatPrice(priceCents)} each · up to{" "}
+          {MAX_SERVICE_BOOKING_QUANTITY} sessions, as far as two years out
         </p>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <span className="text-sm font-medium text-fix-text">Sessions</span>
@@ -219,7 +223,16 @@ export function ServiceBookingWizard({
             >
               <Minus className="h-4 w-4" aria-hidden />
             </button>
-            <span className="w-12 text-center text-sm font-semibold text-fix-heading">{quantity}</span>
+            <input
+              type="number"
+              min={1}
+              max={MAX_SERVICE_BOOKING_QUANTITY}
+              inputMode="numeric"
+              aria-label="Number of sessions"
+              value={quantity}
+              onChange={(e) => changeQuantity(Number(e.target.value))}
+              className="w-14 border-0 bg-transparent text-center text-sm font-semibold text-fix-heading focus:outline-none"
+            />
             <button
               type="button"
               onClick={() => changeQuantity(quantity + 1)}
