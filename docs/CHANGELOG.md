@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-28 — v0.1.91
+
+### Fixed
+
+- CI lint: `reorderFunnelMediaFlat` uses `const` for a value that is never reassigned
+
+------------------------------------------------------------------------
+
 ## 2026-12-28 — v0.1.90
 
 ### Changed

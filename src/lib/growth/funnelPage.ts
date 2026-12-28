@@ -468,7 +468,7 @@ export function reorderFunnelMediaFlat(
   if (toFlatIndex < 0 || toFlatIndex >= rows.length) return page;
 
   const from = rows[fromFlatIndex];
-  let next = removeFunnelMedia(page, from.bucketId, from.index);
+  const next = removeFunnelMedia(page, from.bucketId, from.index);
 
   const freshRows = listFunnelMedia(next);
   const adjustedTo = fromFlatIndex < toFlatIndex ? toFlatIndex - 1 : toFlatIndex;
